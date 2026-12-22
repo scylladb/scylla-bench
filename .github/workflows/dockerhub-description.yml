@@ -6,6 +6,8 @@ on:
     paths:
       - README.md
       - .github/workflows/dockerhub-description.yml
+permissions:
+  contents: read
 jobs:
   update-dockerhub-description:
     runs-on: ubuntu-26.04
