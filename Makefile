@@ -99,6 +99,14 @@ clean: clean-bin clean-results
 .prepare-golangci: .prepare-bin
 	@if ! "${BIN_DIR}/golangci-lint" --version | grep '${GOLANGCI_VERSION}' >/dev/null 2>&1 ; then \
 		echo "Installing golangci-lint to '${BIN_DIR}'"; \
-		curl -L https://github.com/golangci/golangci-lint/releases/download/v${GOLANGCI_VERSION}/golangci-lint-${GOLANGCI_VERSION}-linux-amd64.tar.gz | tar -xzf - --strip-components=1 -C $(BIN_DIR) golangci-lint-${GOLANGCI_VERSION}-linux-amd64/golangci-lint; \
-		chmod +x $(BIN_DIR)/golangci-lint; \
+		set -euo pipefail; \
+		cd $(BIN_DIR); \
+		name=golangci-lint-${GOLANGCI_VERSION}-${GOOS}-${GOARCH}; \
+		url=https://github.com/golangci/golangci-lint/releases/download/v${GOLANGCI_VERSION}; \
+		curl -fsSL -o "$$name.tar.gz" "$$url/$$name.tar.gz"; \
+		curl -fsSL -o checksums.txt "$$url/golangci-lint-${GOLANGCI_VERSION}-checksums.txt"; \
+		command -v sha256sum >/dev/null && sum=sha256sum || sum="shasum -a 256"; \
+		grep "  $$name.tar.gz$$" checksums.txt | $$sum -c -; \
+		tar -xzf "$$name.tar.gz" --strip-components=1 "$$name/golangci-lint"; \
+		chmod +x golangci-lint; \
 	fi
