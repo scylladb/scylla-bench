@@ -22,7 +22,7 @@ ENV PATH="/scylla-bench/bin:${PATH}"
 
 RUN apt-get install -y gdb gcc iputils-ping mlocate vim \
     && make debug-build \
-    && go install github.com/go-delve/delve/cmd/dlv@latest \
+    && go install github.com/go-delve/delve/cmd/dlv@v1.28.0 \
     && updatedb
 
 EXPOSE 6060
